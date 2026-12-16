@@ -38,14 +38,25 @@ const Botones = () => {
 
     // funcion que entra en cada una de las combinaciones del array y comprueba si hay coincidencias
     const comprobarganador = (tablero) =>{
+        let ganar = false;
         ganadores.forEach(element => {
             // console.log(celdas[element[0]])
             if(tablero[element[0]] != ' ' && tablero[element[0]] === tablero[element[1]] && tablero[element[1]] === tablero[element[2]]){
                 alert('HA GANADO ' + tablero[element[0]] );
+                ganar = true;
                 return;
             }
             
         });
+        let contador = 0;
+        tablero.forEach(element =>{
+            if(element !== ' '){
+                contador++;
+            }
+        })
+        if(contador === tablero.length && !ganar){
+            alert('empate');
+        }
     }
 
     // devolvemos para que se pueda visualizar
