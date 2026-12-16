@@ -1,32 +1,67 @@
 import { useState } from "react";
-// import Boton from "./Boton";
 import "./Botones.css";
-import Boton from './Boton';
+import Boton from "./Boton";
 
-const Botones = (props) => {
+const Botones = () => {
 
-    const [icono, setIcono] = useState("_");
+    // creamos el array con todos los valores que necesitamos para hacer el tres en raya
+    const [celdas, setCeldas] = useState([
+        " ", " ", " ",
+        " ", " ", " ",
+        " ", " ", " "
+    ]);
 
-    // const [todos, setTodos] = useState([]);
-    const cuadricula = [];
+    const cambiarCelda = (indice) => {
 
-    for(let i = 0; i < 9; i++){
+        // creamos un array nuevo y le añadimos los elementos del array celdas
+        const nuevasCeldas = [...celdas];
 
-        cuadricula.push(<Boton />);
-
-    }
-
-    const comprobarGanadores = () =>{
-
-        for(let btn of cuadricula){
-            if(btn.key % 3 === 0 && btn.icono === 'X'){
-                alert('has ganado')
-            }
+        // comprobamos la simbologia del incice seleccionado
+        if (nuevasCeldas[indice] === " ") {
+            nuevasCeldas[indice] = "X";
+        } else if (nuevasCeldas[indice] === "X") {
+            nuevasCeldas[indice] = "O";
+        } else {
+            nuevasCeldas[indice] = " ";
         }
 
+        // modificamos el array celdas añadiendo el nuevo array
+        setCeldas(nuevasCeldas);
+
+        // comprobamos si hay alguna combinacion ganadora
+        comprobarganador(nuevasCeldas);
+
+    };
+
+    // creamos un array con todas las combinaciones ganadoras posibles
+    const ganadores = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+    // funcion que entra en cada una de las combinaciones del array y comprueba si hay coincidencias
+    const comprobarganador = (tablero) =>{
+        ganadores.forEach(element => {
+            // console.log(celdas[element[0]])
+            if(tablero[element[0]] != ' ' && tablero[element[0]] === tablero[element[1]] && tablero[element[1]] === tablero[element[2]]){
+                alert('HA GANADO ' + tablero[element[0]] );
+                return;
+            }
+            
+        });
     }
 
-    return <div className='cuadricula'>{cuadricula}</div>
-}
+    // devolvemos para que se pueda visualizar
+    return (
+        <div className="cuadricula">
+
+            {celdas.map((icono, indice) => (
+                <Boton
+                    key={indice}
+                    icono={icono}
+                    onClick={() => cambiarCelda(indice)}
+                />
+            ))}
+
+        </div>
+    );
+};
 
 export default Botones;
